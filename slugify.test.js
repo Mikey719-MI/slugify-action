@@ -37,23 +37,23 @@ test('branch longer than 63 characters that ends with hyphen', () => {
 })
 
 test('branch with slashes', () => {
-  expect(slugify('feat/JIRA-123')).toBe('feat-jira-123')
+  assert.equal(slugify('feat/JIRA-123'), 'feat-jira-123')
 })
 
 test('extractRefName strips refs/heads/ prefix and keeps slashes', () => {
-  expect(extractRefName('refs/heads/main')).toBe('main')
-  expect(extractRefName('refs/heads/feat/JIRA-123')).toBe('feat/JIRA-123')
-  expect(extractRefName('refs/heads/releases/v2/hotfix-1')).toBe('releases/v2/hotfix-1')
-  expect(slugify(extractRefName('refs/heads/feat/JIRA-123'))).toBe('feat-jira-123')
+  assert.equal(extractRefName('refs/heads/main'), 'main')
+  assert.equal(extractRefName('refs/heads/feat/JIRA-123'), 'feat/JIRA-123')
+  assert.equal(extractRefName('refs/heads/releases/v2/hotfix-1'), 'releases/v2/hotfix-1')
+  assert.equal(slugify(extractRefName('refs/heads/feat/JIRA-123')), 'feat-jira-123')
 })
 
 test('extractRefName strips refs/tags/ prefix and keeps slashes', () => {
-  expect(extractRefName('refs/tags/v1.0.0')).toBe('v1.0.0')
-  expect(extractRefName('refs/tags/release/1.0.0')).toBe('release/1.0.0')
-  expect(slugify(extractRefName('refs/tags/release/1.0.0'))).toBe('release-1-0-0')
+  assert.equal(extractRefName('refs/tags/v1.0.0'), 'v1.0.0')
+  assert.equal(extractRefName('refs/tags/release/1.0.0'), 'release/1.0.0')
+  assert.equal(slugify(extractRefName('refs/tags/release/1.0.0')), 'release-1-0-0')
 })
 
 test('extractRefName only strips a leading refs/heads/ or refs/tags/ prefix', () => {
-  expect(extractRefName('refs/heads/refs/tags/foo')).toBe('refs/tags/foo')
-  expect(extractRefName('feat/JIRA-123')).toBe('feat/JIRA-123')
+  assert.equal(extractRefName('refs/heads/refs/tags/foo'), 'refs/tags/foo')
+  assert.equal(extractRefName('feat/JIRA-123'), 'feat/JIRA-123')
 })
