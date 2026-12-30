@@ -8,7 +8,7 @@
     "lint": "eslint index.js",
     "package": "ncc build index.js -o dist",
     "pretest": "npm run lint",
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
@@ -34,7 +34,6 @@
     "@eslint/js": "^9.39.4",
     "@vercel/ncc": "^0.38.4",
     "eslint": "^9.22.0",
-    "globals": "^17.4.0",
-    "jest": "^30.3.0"
+    "globals": "^17.4.0"
   }
 }

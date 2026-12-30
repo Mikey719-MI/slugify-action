@@ -1,33 +1,39 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
 import slugify, { extractRefName } from './slugify.js'
 
 test('branch with underscores', () => {
-  expect(slugify('branch_with_underscores')).toBe('branch-with-underscores')
+  assert.equal(slugify('branch_with_underscores'), 'branch-with-underscores')
 })
 
 test('branch with periods', () => {
-  expect(slugify('branch_with_periods')).toBe('branch-with-periods')
+  assert.equal(slugify('branch_with_periods'), 'branch-with-periods')
 })
 
 test('branch with non-letter at beginning', () => {
-  expect(slugify('_branch')).toBe('branch')
+  assert.equal(slugify('_branch'), 'branch')
 })
 
 test('branch with non-letter at end', () => {
-  expect(slugify('branch_')).toBe('branch')
+  assert.equal(slugify('branch_'), 'branch')
 })
 
 test('branch with capital letter', () => {
-  expect(slugify('Branch')).toBe('branch')
+  assert.equal(slugify('Branch'), 'branch')
 })
 
 test('branch longer than 63 characters', () => {
-  expect(slugify('branch-with-name-longer-than-63-characters-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx'))
-    .toBe('branch-with-name-longer-than-63-characters-xxxxxxxxxx-xxxxxxxxx')
+  assert.equal(
+    slugify('branch-with-name-longer-than-63-characters-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx'),
+    'branch-with-name-longer-than-63-characters-xxxxxxxxxx-xxxxxxxxx',
+  )
 })
 
 test('branch longer than 63 characters that ends with hyphen', () => {
-  expect(slugify('branch-with-name-longer-than-63-characters-xxxxxxxxxx-xxxxxxxxx-xxxxxxxxxx'))
-    .toBe('branch-with-name-longer-than-63-characters-xxxxxxxxxx-xxxxxxxxx')
+  assert.equal(
+    slugify('branch-with-name-longer-than-63-characters-xxxxxxxxxx-xxxxxxxxx-xxxxxxxxxx'),
+    'branch-with-name-longer-than-63-characters-xxxxxxxxxx-xxxxxxxxx',
+  )
 })
 
 test('branch with slashes', () => {
